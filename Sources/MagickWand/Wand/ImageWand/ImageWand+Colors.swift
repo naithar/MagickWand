@@ -59,4 +59,14 @@ extension ImageWand {
 
         return matte
     }
+    
+    func pixel(x: Int, y: Int) -> PixelWand? {
+        let pixel = PixelWand()
+        
+        guard MagickGetImagePixelColor(self.pointer, x, y, pixel?.pointer).bool else {
+            return nil
+        }
+        
+        return pixel
+    }
 }

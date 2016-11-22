@@ -45,7 +45,7 @@ extension ImageWand {
 
         MagickGetImageResolution(self.pointer, &width, &height)
 
-        return (width, height)
+        return MagickWand.Resolution(width: width, height: height)
     }
 
     public func size(for dimension: Int) -> MagickWand.Size {

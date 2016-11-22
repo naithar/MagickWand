@@ -40,7 +40,7 @@ public struct Colors {
         self.pointer = pointer
     }
 
-    public var rgb: MagickWand.RGBA {
+    public var rgba: MagickWand.RGBA {
         let red = PixelGetRed(self.pointer)
         let green = PixelGetGreen(self.pointer)
         let blue = PixelGetBlue(self.pointer)
@@ -56,31 +56,18 @@ public struct Colors {
 
         PixelGetHSL(self.pointer, &hue, &saturation, &lightness)
 
-        return (hue, saturation, lightness)
+        return MagickWand.HSL(hue, saturation, lightness)
     }
 
-    public var black: Double {
-        let black = PixelGetBlack(self.pointer)
-
-        return black
-    }
-
-    public var yellow: Double {
-        let yellow = PixelGetYellow(self.pointer)
-
-        return yellow
-    }
-
-    public var cyan: Double {
-        let cyan = PixelGetCyan(self.pointer)
-
-        return cyan
-    }
-
-    public var magenta: Double {
-        let magenta = PixelGetMagenta(self.pointer)
-
-        return magenta
+    public var cmyk: MagickWand.CMYK {
+        let (cyan, magenta, yellow, key) = (
+            PixelGetCyan(self.pointer),
+            PixelGetMagenta(self.pointer),
+            PixelGetYellow(self.pointer),
+            PixelGetBlack(self.pointer)
+        )
+        
+        return MagickWand.CMYK(cyan, magenta, yellow: yellow, key: key)
     }
 
     public var string: String? {
@@ -92,11 +79,8 @@ public struct Colors {
     }
 
     public var count: Int {
+        
         return PixelGetColorCount(self.pointer)
-    }
-
-    public var fuzz: Double {
-        return PixelGetFuzz(self.pointer)
     }
 
     public var info: MagickWand.ColorInfo {

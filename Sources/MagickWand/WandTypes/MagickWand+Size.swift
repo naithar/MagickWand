@@ -30,14 +30,29 @@ extension MagickWand {
     
     public struct Size {
         
-        static let zero = Size()
+        public static let zero = Size()
         
-        var width: Int = 0
-        var height: Int = 0
+        public var width: Int = 0
+        public var height: Int = 0
         
-        init() { }
+        public init() { }
         
-        init(width: Int, height: Int) {
+        public init(width: Int, height: Int) {
+            self.width = width
+            self.height = height
+        }
+    }
+    
+    public struct Resolution {
+        
+        public static let zero = Resolution()
+        
+        public var width: Double = 0
+        public var height: Double = 0
+        
+        public init() { }
+        
+        public init(width: Double, height: Double) {
             self.width = width
             self.height = height
         }

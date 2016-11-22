@@ -28,10 +28,6 @@
 
 public struct MagickWand {
 
-    public typealias Resolution = (width: Double, height: Double)
-
-    public typealias HSL = (hue: Double, saturation: Double, lightness: Double)
-
     static let unknownVersion = "unknown"
 
     public static func genesis() {

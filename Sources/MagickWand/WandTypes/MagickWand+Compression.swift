@@ -28,7 +28,16 @@
 
 extension MagickWand {
 
-    public typealias CompressionInfo = (type: Compression, quality: Int)
+    public struct CompressionInfo {
+        
+        public var compression: Compression
+        public var quality: Int
+        
+        public init(compression: Compression, quality: Int) {
+            self.compression = compression
+            self.quality = quality
+        }
+    }
 
     public enum Compression {
 
