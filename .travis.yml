@@ -10,7 +10,7 @@ matrix:
 before_install:
   - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew update           ; fi
   - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew install freetype ; fi
-  - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew install libz     ; fi  
+  - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew install lzlib    ; fi  
 
   - sh ./common/install-imagemagick.sh
   - git submodule update --init --remote --merge --recursive
