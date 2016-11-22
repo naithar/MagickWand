@@ -60,18 +60,16 @@ extension MagickWand {
         }
     }
     
-    public struct CMYK {
+    public struct CMY {
         
         public var cyan: Double
         public var magenta: Double
         public var yellow: Double
-        public var key: Double
         
-        public init (_ cyan: Double, _ magenta: Double, yellow: Double, key: Double) {
+        public init (_ cyan: Double, _ magenta: Double, yellow: Double) {
             self.cyan = cyan
             self.magenta = magenta
             self.yellow = yellow
-            self.key = key
         }
     }
 }

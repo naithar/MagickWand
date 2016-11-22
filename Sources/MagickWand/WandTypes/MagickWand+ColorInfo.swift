@@ -39,6 +39,27 @@ extension MagickWand {
         private(set) public var blue: Double
         private(set) public var opacity: Double
         private(set) public var index: Double
+        
+        internal var info: MagickPixelPacket {
+            var result = MagickPixelPacket()
+            
+            result.colorspace = self.colorspace.type
+            
+            result.matte = MagickBooleanType.init(self.isMatte ? 1 : 0)
+            
+            result.fuzz = self.fuzz
+            
+            result.depth = self.depth
+            
+            result.red = MagickRealType(self.red)
+            result.green = MagickRealType(self.green)
+            result.blue = MagickRealType(self.blue)
+            result.opacity = MagickRealType(self.opacity)
+            
+            result.index = MagickRealType(self.index)
+            
+            return result
+        }
 
         init(_ info: MagickPixelPacket) {
             self.colorspace = MagickWand.Colorspace(info.colorspace)
