@@ -710,8 +710,8 @@ transparent	transparent	rgba( 0, 0, 0, 0.0)	#00000000
             return ""
         }
 
-        var rgb: MagickWand.RGB {
-            return MagickWand.RGB(0, 0, 0)
+        var rgb: MagickWand.RGBA {
+            return MagickWand.RGBA(0, 0, 0)
         }
 
         var hex: String {

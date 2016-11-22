@@ -36,7 +36,7 @@ extension ImageWand {
             Int(MagickGetImageHeight(self.pointer))
         )
 
-        return (width, height)
+        return MagickWand.Size(width: width, height: height)
     }
 
     public var resolution: MagickWand.Resolution {
@@ -50,11 +50,11 @@ extension ImageWand {
 
     public func size(for dimension: Int) -> MagickWand.Size {
         let size = self.size
-        var result = (width: 0, height: 0)
+        var result = MagickWand.Size(width: 0, height: 0)
 
         if size.width == 0
             || size.height == 0 {
-            return (0, 0)
+            return .zero
         }
 
         let ratio = Double(size.height) / Double(size.width)

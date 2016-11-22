@@ -28,7 +28,7 @@
 
 extension MagickWand {
 
-    public struct RGB {
+    public struct RGBA {
 
         private(set) var red: Double
         private(set) var green: Double

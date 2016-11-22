@@ -40,13 +40,13 @@ public struct Colors {
         self.pointer = pointer
     }
 
-    public var rgb: MagickWand.RGB {
+    public var rgb: MagickWand.RGBA {
         let red = PixelGetRed(self.pointer)
         let green = PixelGetGreen(self.pointer)
         let blue = PixelGetBlue(self.pointer)
         let alpha = PixelGetAlpha(self.pointer)
 
-        return MagickWand.RGB(red, green, blue, alpha)
+        return MagickWand.RGBA(red, green, blue, alpha)
     }
 
     public var hsl: MagickWand.HSL {
