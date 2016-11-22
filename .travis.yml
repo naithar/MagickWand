@@ -9,13 +9,20 @@ matrix:
 
 before_install:
   - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew update           ; fi
+  - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew unlink freetype  ; fi
   - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew install freetype ; fi
+  - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew unlink jpeg      ; fi
   - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew install jpeg     ; fi
+  - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew unlink libpng    ; fi
   - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew install libpng   ; fi
+  - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew unlink libtiff   ; fi
   - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew install libtiff  ; fi
+  - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew unlink libtool   ; fi
   - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew install libtool  ; fi
+  - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew unlink xz        ; fi
   - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew install xz       ; fi
-  - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew install zlib     ; fi
+  - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew unlink zlib      ; fi
+  - if [[ "$TRAVIS_OS_NAME" == "osx" ]]; then brew install zlib     ; fi  
 
   - sh ./common/install-imagemagick.sh
   - git submodule update --init --remote --merge --recursive
