@@ -1,6 +1,14 @@
 # Swift MagickWand
 
-This package supports 6.9.6 version of ImageMagick. 
+[![Swift](https://img.shields.io/badge/swift-3.0-orange.svg?style=flat)](https://swift.org)
+[![imagemagick](https://img.shields.io/badge/ImageMagick-6.9.6-orange.svg?style=flat)](https://www.imagemagick.org/script/index.php)
+[![Build Status](https://travis-ci.org/naithar/MagickWand.svg?branch=master)](https://travis-ci.org/naithar/MagickWand)
+[![MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](/LICENSE)  
+![macOS](https://img.shields.io/badge/os-macOS-green.svg?style=flat)
+![Linux](https://img.shields.io/badge/os-linux-green.svg?style=flat)  
+![SPM](https://img.shields.io/badge/Swift_Package_Manager-compatible-orange.svg?style=flat)
+
+This package supports 6.9.6 version of ImageMagick.
 
 
 ## Installing
