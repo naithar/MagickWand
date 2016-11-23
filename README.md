@@ -11,9 +11,11 @@
 This package supports 6.9.6 version of ImageMagick.
 
 
-## Installing
+## Intallation
 
 ### Linux and Mac OSX
+
+#### Install ImageMagick
 
 ```
 curl -OL http://www.imagemagick.org/download/ImageMagick-6.9.6-5.tar.gz
@@ -24,12 +26,23 @@ make
 sudo make install
 ```
 
-## Building
+You may also need to install dependencies for ImageMagick.
+Or run an [install-script.sh](common/install-imagemagick.sh) which also installs `ZLIB` dependency.
+
+#### Add Package
+
+Add this package to `dependencies` in your `Package.swift` file.
+
+```
+.Package(url: "https://github.com/naithar/MagickWand.git", majorVersion: 0, minor: 2)
+```
+
+## Building and Testing
 
 ### Linux and Mac OSX
 
 ```
-swift build -Xcc -I/usr/local/include/ImageMagick-6/ -Xlinker -L/usr/local/lib/ -Xcc -DMAGICKCORE_HDRI_ENABLE=0 -Xcc -DMAGICKCORE_QUANTUM_DEPTH=16
+swift build -Xcc -I/usr/local/include/ImageMagick-6/ -Xlinker -L/usr/local/lib/ -Xcc -DMAGICKCORE_HDRI_ENABLE=0 -Xcc -DMAGICKCORE_QUANTUM_DEPTH=8
 
-swift test  -Xcc -I/usr/local/include/ImageMagick-6/ -Xlinker -L/usr/local/lib/ -Xcc -DMAGICKCORE_HDRI_ENABLE=0 -Xcc -DMAGICKCORE_QUANTUM_DEPTH=16
+swift test  -Xcc -I/usr/local/include/ImageMagick-6/ -Xlinker -L/usr/local/lib/ -Xcc -DMAGICKCORE_HDRI_ENABLE=0 -Xcc -DMAGICKCORE_QUANTUM_DEPTH=8
 ```
