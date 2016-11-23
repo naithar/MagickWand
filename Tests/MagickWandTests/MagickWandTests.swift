@@ -14,7 +14,15 @@ class MagickWandTests: XCTestCase {
         MagickWand.genesis()
 
         //100x50
-        guard let data = try? Data(contentsOf: URL(fileURLWithPath: "rect.png")) else {
+        var fileData: Data?
+        
+        if let path = Bundle(for: MagickWandTests.self).pathForImageResource("rect.png") {
+            fileData = try? Data(contentsOf: URL(fileURLWithPath: path))
+        } else {
+            fileData = try? Data(contentsOf: URL(fileURLWithPath: "rect.png"))
+        }
+        
+        guard let data = fileData else {
             XCTFail("data should not be nil")
             return
         }
