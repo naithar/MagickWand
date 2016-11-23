@@ -1,5 +1,7 @@
 # Swift MagickWand
 
+[![codebeat badge](https://codebeat.co/badges/fad61ebd-809c-4a22-995d-5633e314f119)](https://codebeat.co/projects/github-com-naithar-magickwand)
+
 This package supports 6.9.6 version of ImageMagick. 
 
 
