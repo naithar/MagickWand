@@ -29,11 +29,11 @@ import Foundation
 #endif
 
 extension ImageWand {
-
+    
     var identity: String? {
         return MagickWand.getString(from: self.pointer, using: MagickIdentifyImage)
     }
-
+    
     var format: String? {
         get {
             return MagickWand.getString(from: self.pointer, using: MagickGetFormat)
@@ -42,7 +42,7 @@ extension ImageWand {
             MagickSetFormat(self.pointer, (newValue ?? "").cString(using: .utf8))
         }
     }
-
+    
     var filename: String? {
         get {
             return MagickWand.getString(from: self.pointer, using: MagickGetFilename)
@@ -51,7 +51,7 @@ extension ImageWand {
             MagickSetFilename(self.pointer, (newValue ?? "").cString(using: .utf8))
         }
     }
-
+    
     var interlace: MagickWand.Interlace {
         get {
             return MagickWand.Interlace(MagickGetImageInterlaceScheme(self.pointer))
@@ -60,7 +60,7 @@ extension ImageWand {
             MagickSetImageInterlaceScheme(self.pointer, newValue.type)
         }
     }
-
+    
     var orientation: MagickWand.Orientation {
         get {
             return MagickWand.Orientation(MagickGetOrientation(self.pointer))
@@ -69,7 +69,7 @@ extension ImageWand {
             MagickSetOrientation(self.pointer, newValue.type)
         }
     }
-
+    
     var compression: MagickWand.CompressionInfo {
         get {
             let type = MagickWand.Compression(MagickGetCompression(self.pointer))
@@ -81,7 +81,7 @@ extension ImageWand {
             MagickSetCompressionQuality(self.pointer, newValue.quality)
         }
     }
-
+    
     var gravity: MagickWand.Gravity {
         get {
             return MagickWand.Gravity(MagickGetGravity(self.pointer))
@@ -90,7 +90,7 @@ extension ImageWand {
             MagickSetGravity(self.pointer, newValue.type)
         }
     }
-
+    
     var colorspace: MagickWand.Colorspace {
         get {
             return MagickWand.Colorspace(MagickGetColorspace(self.pointer))

@@ -39,7 +39,11 @@ public struct MagickWand {
     }
 
     public static var isInstantiated: Bool {
-        return IsMagickWandInstantiated().bool
+        #if os(Linux)
+            return IsMagickInstantiated().bool
+        #else
+            return IsMagickWandInstantiated().bool
+        #endif
     }
 
     public static var version: String {

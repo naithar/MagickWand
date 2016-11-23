@@ -29,24 +29,24 @@ import Foundation
 #endif
 
 public struct Colors {
-
+    
     private var pointer: OpaquePointer
-
+    
     init(_ wand: PixelWand) {
         self.init(wand.pointer)
     }
-
+    
     init(_ pointer: OpaquePointer) {
         self.pointer = pointer
     }
-
+    
     public var rgba: MagickWand.RGBA {
         get {
             let red = PixelGetRed(self.pointer)
             let green = PixelGetGreen(self.pointer)
             let blue = PixelGetBlue(self.pointer)
             let alpha = PixelGetAlpha(self.pointer)
-
+            
             return MagickWand.RGBA(red, green, blue, alpha)
         }
         set {
@@ -56,22 +56,22 @@ public struct Colors {
             PixelSetAlpha(self.pointer, newValue.alpha)
         }
     }
-
+    
     public var hsl: MagickWand.HSL {
         get {
             var hue: Double = 0
             var saturation: Double = 0
             var lightness: Double = 0
-
+            
             PixelGetHSL(self.pointer, &hue, &saturation, &lightness)
-
+            
             return MagickWand.HSL(hue, saturation, lightness)
         }
         set {
             PixelSetHSL(self.pointer, newValue.hue, newValue.saturation, newValue.lightness)
         }
     }
-
+    
     public var cmy: MagickWand.CMY {
         get {
             let (cyan, magenta, yellow) = (
@@ -97,15 +97,15 @@ public struct Colors {
             PixelSetBlack(self.pointer, newValue)
         }
     }
-
+    
     public var string: String? {
         return MagickWand.getString(from: self.pointer, using: PixelGetColorAsString)
     }
-
+    
     public var normalizedString: String? {
         return MagickWand.getString(from: self.pointer, using: PixelGetColorAsNormalizedString)
     }
-
+    
     public var count: Int {
         get {
             return PixelGetColorCount(self.pointer)
@@ -114,7 +114,7 @@ public struct Colors {
             PixelSetColorCount(self.pointer, newValue)
         }
     }
-
+    
     public var info: MagickWand.ColorInfo {
         get {
             var infoPacket = MagickPixelPacket()
@@ -133,11 +133,11 @@ public struct Colors {
 }
 
 extension PixelWand {
-
+    
     public var colors: Colors {
         return Colors(self)
     }
-
+    
     public var index: Quantum {
         get {
             return PixelGetIndex(self.pointer)

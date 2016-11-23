@@ -29,7 +29,7 @@ import Foundation
 #endif
 
 extension ImageWand {
-
+    
     public var background: PixelWand? {
         get {
             let background = PixelWand()
@@ -48,15 +48,15 @@ extension ImageWand {
             MagickGetImageBackgroundColor(self.pointer, newValue.pointer)
         }
     }
-
+    
     public var border: PixelWand? {
         get {
             let border = PixelWand()
-
+            
             guard MagickGetImageBorderColor(self.pointer, border?.pointer).bool else {
                 return nil
             }
-
+            
             return border
         }
         set {
@@ -67,15 +67,15 @@ extension ImageWand {
             MagickSetImageBorderColor(self.pointer, newValue.pointer)
         }
     }
-
+    
     public var matte: PixelWand? {
         get {
             let matte = PixelWand()
-
+            
             guard MagickGetImageMatteColor(self.pointer, matte?.pointer).bool else {
                 return nil
             }
-
+            
             return matte
         }
         set {
