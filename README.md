@@ -26,7 +26,7 @@ make
 sudo make install
 ```
 
-You may also need to install dependencies for ImageMagick.
+You may also need to install dependencies for ImageMagick.  
 Or run an [install-script.sh](common/install-imagemagick.sh) which also installs `ZLIB` dependency.
 
 #### Add Package
