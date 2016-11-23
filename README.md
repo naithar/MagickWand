@@ -7,8 +7,7 @@
 [![codebeat badge](https://codebeat.co/badges/fad61ebd-809c-4a22-995d-5633e314f119)](https://codebeat.co/projects/github-com-naithar-magickwand)  
 ![macOS](https://img.shields.io/badge/os-macOS-green.svg?style=flat)
 ![Linux](https://img.shields.io/badge/os-linux-green.svg?style=flat)  
-![SPM](https://img.shields.io/badge/Swift_Package_Manager-compatible-orange.svg?style=flat)
->>>>>>> 1e6de32e1d677c9d629049fe6d453ec3d48d9700
+![SPM](https://img.shields.io/badge/Swift_Package_Manager-compatible-orange.svg?style=flat)  
 
 This package supports 6.9.6 version of ImageMagick.
 
