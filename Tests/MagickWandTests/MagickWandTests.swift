@@ -16,7 +16,7 @@ class MagickWandTests: XCTestCase {
         //100x50
         var fileData: Data?
         
-        if let path = Bundle(for: MagickWandTests.self).pathForImageResource("rect.png") {
+        if let path = Bundle(for: MagickWandTests.self).path(forResource: "rect", ofType: "png") {
             fileData = try? Data(contentsOf: URL(fileURLWithPath: path))
         } else {
             fileData = try? Data(contentsOf: URL(fileURLWithPath: "rect.png"))
