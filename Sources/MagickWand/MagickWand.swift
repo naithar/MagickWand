@@ -31,14 +31,14 @@ public struct MagickWand {
     static let unknownVersion = "unknown"
     
 #if os(Linux)
-    static private var _instantiated = false
+    static private var wandInstantiated = false
 #endif
 
     public static func genesis() {
         MagickWandGenesis()
         
         #if os(Linux)
-            self._instantiated = true
+            self.wandInstantiated = true
         #endif
     }
 
@@ -46,13 +46,13 @@ public struct MagickWand {
         MagickWandTerminus()
         
         #if os(Linux)
-            self._instantiated = false
+            self.wandInstantiated = false
         #endif
     }
 
     public static var isInstantiated: Bool {
         #if os(Linux)
-            return IsMagickInstantiated().bool || self._instantiated
+            return IsMagickInstantiated().bool || self.wandInstantiated
         #else
             return IsMagickWandInstantiated().bool
         #endif
