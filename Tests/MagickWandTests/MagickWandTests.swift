@@ -25,14 +25,6 @@ class MagickWandTests: XCTestCase {
         
         MagickWand.genesis()
         
-        guard let data = open(file: "rect", ofType: "png") else {
-            XCTFail("data should not be nil")
-            return
-        }
-        
-        let image = ImageWand(data: data)
-        
-        XCTAssertNotNil(image)
         XCTAssertTrue(MagickWand.isInstantiated)
         
         MagickWand.terminus()
