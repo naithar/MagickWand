@@ -8,7 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		903B3D111DE459F300CEDFA9 /* MagickWand+Size.swift in Sources */ = {isa = PBXBuildFile; fileRef = 903B3D101DE459F300CEDFA9 /* MagickWand+Size.swift */; };
-		904E6AE21DE59AF8005FC323 /* rect.png in Resources */ = {isa = PBXBuildFile; fileRef = 903B3D0C1DE4586D00CEDFA9 /* rect.png */; };
+		904E6AE41DE5A4A9005FC323 /* rect.png in Resources */ = {isa = PBXBuildFile; fileRef = 904E6AE31DE5A4A9005FC323 /* rect.png */; };
 		OBJ_53 /* shim.c in Sources */ = {isa = PBXBuildFile; fileRef = OBJ_9 /* shim.c */; };
 		OBJ_60 /* MagickWand.swift in Sources */ = {isa = PBXBuildFile; fileRef = OBJ_13 /* MagickWand.swift */; };
 		OBJ_61 /* Wand.swift in Sources */ = {isa = PBXBuildFile; fileRef = OBJ_15 /* Wand.swift */; };
@@ -61,8 +61,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		903B3D0C1DE4586D00CEDFA9 /* rect.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = rect.png; sourceTree = "<group>"; };
 		903B3D101DE459F300CEDFA9 /* MagickWand+Size.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "MagickWand+Size.swift"; sourceTree = "<group>"; };
+		904E6AE31DE5A4A9005FC323 /* rect.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = rect.png; sourceTree = "<group>"; };
 		OBJ_11 /* module.modulemap */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.module-map"; name = module.modulemap; path = /Volumes/MacintoshHDFiles/Documents/Projects/MagickWand/Sources/CMagickWand/include/module.modulemap; sourceTree = "<group>"; };
 		OBJ_13 /* MagickWand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagickWand.swift; sourceTree = "<group>"; };
 		OBJ_15 /* Wand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wand.swift; sourceTree = "<group>"; };
@@ -200,7 +200,6 @@
 		OBJ_41 /* MagickWandTests */ = {
 			isa = PBXGroup;
 			children = (
-				903B3D0C1DE4586D00CEDFA9 /* rect.png */,
 				OBJ_42 /* MagickWandTests.swift */,
 			);
 			name = MagickWandTests;
@@ -220,6 +219,7 @@
 		OBJ_5 = {
 			isa = PBXGroup;
 			children = (
+				904E6AE31DE5A4A9005FC323 /* rect.png */,
 				OBJ_6 /* Package.swift */,
 				OBJ_7 /* Sources */,
 				OBJ_40 /* Tests */,
@@ -339,7 +339,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				904E6AE21DE59AF8005FC323 /* rect.png in Resources */,
+				904E6AE41DE5A4A9005FC323 /* rect.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
