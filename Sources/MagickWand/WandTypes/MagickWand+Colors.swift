@@ -66,7 +66,7 @@ extension MagickWand {
         public var magenta: Double
         public var yellow: Double
         
-        public init (_ cyan: Double, _ magenta: Double, yellow: Double) {
+        public init(_ cyan: Double, _ magenta: Double, _ yellow: Double) {
             self.cyan = cyan
             self.magenta = magenta
             self.yellow = yellow

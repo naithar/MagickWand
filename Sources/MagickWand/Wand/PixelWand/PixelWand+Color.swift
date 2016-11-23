@@ -80,7 +80,7 @@ public struct Colors {
                 PixelGetYellow(self.pointer)
             )
             
-            return MagickWand.CMY(cyan, magenta, yellow: yellow)
+            return MagickWand.CMY(cyan, magenta, yellow)
         }
         set {
             PixelSetCyan(self.pointer, newValue.cyan)
