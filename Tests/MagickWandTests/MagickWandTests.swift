@@ -90,7 +90,7 @@ class MagickWandTests: XCTestCase {
             func showColors(_ color: PixelWand?) {
                 print(color?.colors.rgba)
                 print(color?.colors.hsl)
-                print(color?.colors.cmyk)
+                print(color?.colors.cmy)
 
                 print(color?.colors.info)
 
