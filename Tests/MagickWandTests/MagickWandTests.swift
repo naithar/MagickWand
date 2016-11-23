@@ -2,8 +2,8 @@ import Foundation
 import XCTest
 @testable import MagickWand
 
-
 func open(file: String, ofType type: String) -> Data? {
+    var fileData: Data?
     #if os(Linux)
         fileData = try? Data(contentsOf: URL(fileURLWithPath: "\(file).\(type)"))
     #else
@@ -13,6 +13,8 @@ func open(file: String, ofType type: String) -> Data? {
             fileData = try? Data(contentsOf: URL(fileURLWithPath: "\(file).\(type)"))
         }
     #endif
+    
+    return fileData
 }
 
 
