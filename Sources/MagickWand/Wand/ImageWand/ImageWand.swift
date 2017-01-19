@@ -54,8 +54,11 @@ public class ImageWand: Wand {
         return result
     }
     
-    public var data: Data {
+    public var data: Data? {
         let array = self.imageBytes
+        
+        guard array.count > 0 else { return nil }
+        
         return Data(bytes: array)
     }
     
@@ -73,7 +76,7 @@ public class ImageWand: Wand {
         self.pointer = pointer
     }
     
-    public convenience init?(color: String, size: MagickWand.Size, format: String = "*") {
+    public convenience init?(color: String, size: MagickWand.Size, format: String = "png") {
         self.init()
         
         guard let pixelWand = PixelWand(color: color) else {

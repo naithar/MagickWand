@@ -139,9 +139,11 @@ extension ImageWand {
                 MagickRelinquishMemory(pointer)
             }
             
+            print(MagickGetGravity(self.pointer))
+            
             return String(cString: pointer)
         } set {            
-            MagickSetOption(self.pointer, key.value, newValue ?? "")
+            MagickSetOption(self.pointer, key.value, newValue)
         }
     }
 }
