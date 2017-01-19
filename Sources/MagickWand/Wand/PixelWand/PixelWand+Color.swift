@@ -135,7 +135,13 @@ public struct Colors {
 extension PixelWand {
     
     public var colors: Colors {
-        return Colors(self)
+        get {
+            return Colors(self)
+        }
+        set { }
+        // As `Colors` struct receives `PixelWand` pointer on initialization
+        // A color will be changed without any other code changes.
+        // TODO: This part should probably be changed.
     }
     
     public var index: Quantum {
