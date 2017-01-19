@@ -73,6 +73,18 @@ public class ImageWand: Wand {
         self.pointer = pointer
     }
     
+    public convenience init?(color: String, size: MagickWand.Size, format: String = "*") {
+        self.init()
+        
+        guard let pixelWand = PixelWand(color: color) else {
+            self.destroy()
+            return nil
+        }
+        
+        MagickNewImage(self.pointer, size.width, size.height, pixelWand.pointer)
+        MagickSetFormat(self.pointer, format)
+    }
+    
     public func clear() {
         ClearMagickWand(self.pointer)
     }

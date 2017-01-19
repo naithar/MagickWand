@@ -12,7 +12,8 @@ class ImageWandTests: XCTestCase {
         MagickWand.terminus()
     }
     
-    func testRandom() {
+    func testInitWithColor() {
+        
     }
     
     static var allTests : [(String, (ImageWandTests) -> () throws -> Void)] {
