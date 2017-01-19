@@ -20,7 +20,7 @@ class MagickWandTests: XCTestCase {
         MagickWand.genesis()
         defer { MagickWand.terminus() }
         
-        XCTAssertTrue(MagickWand.version.hasPrefix("ImageMagick 6.9.6-5"))
+        XCTAssertTrue(MagickWand.version.hasPrefix("ImageMagick 6.9"))
         // TODO: Take current version from some place.
     }
     
