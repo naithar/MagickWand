@@ -62,7 +62,7 @@ extension MagickWand {
     
     
     public struct HSL: Equatable {
-        
+      
         static let clear = HSL(0, 0, 0)
         
         public var hue: Double
